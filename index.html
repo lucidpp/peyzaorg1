@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peyza: Connect Smarter. Share Better.</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for a dark, unique touch */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark Navy Background */
+            color: #d1d5db; /* Light gray text */
+        }
+        .hero-bg {
+            /* Dark Blue to Deep Purple Gradient */
+            background: linear-gradient(135deg, #1f2937 0%, #0f172a 100%);
+        }
+        .feature-card {
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background-color: #1f2937; /* Darker Card Background */
+            border-left: 4px solid;
+            animation: fadeIn 1s ease-out;
+            border-radius: 0.75rem; /* rounded-xl */
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+        /* Custom wave separator fill to match the dark body background */
+        .wave-separator {
+            fill: #111827;
+            transform: translateY(1px);
+        }
+
+        /* Button Hover Animation (Pulse/Shadow) */
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4); /* Cyan glow */
+        }
+        .cta-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(249, 115, 22, 0.6); /* Orange/Amber pulse */
+        }
+
+        /* Basic Fade In Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Utility class for content pages */
+        .page-container {
+            min-height: calc(100vh - 100px); /* Ensures pages don't look too short */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation (Dark Minimalist) -->
+    <header class="p-4 bg-gray-900 shadow-xl sticky top-0 z-10 border-b border-gray-700">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo links back to Home/landing page -->
+            <h1 class="text-3xl font-extrabold text-cyan-400"><a href="#home">Peyza</a></h1>
+            <nav>
+                <a href="#features" class="text-gray-400 hover:text-cyan-400 px-3 py-2 rounded-full transition duration-150">Features</a>
+                <!-- Updated this link to point to the new About Us page -->
+                <a href="#about-us" class="text-gray-400 hover:text-cyan-400 px-3 py-2 rounded-full transition duration-150 hidden sm:inline-block">Company</a>
+                <!-- Sign In Link directs to the external community platform -->
+                <a href="https://club.peyza.org" class="ml-4 px-4 py-2 bg-cyan-500 text-gray-900 font-bold rounded-full hover:bg-cyan-400 transition duration-300 shadow-lg cta-button">
+                    Sign In
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENT WRAPPER: Used for SPA routing -->
+    <div id="content-wrapper">
+
+        <!-- ========================================================================= -->
+        <!-- 1. HOME LANDING PAGE CONTENT (Visible by Default) -->
+        <!-- ========================================================================= -->
+        <div id="home-content" class="page-content">
+            <!-- Hero Section -->
+            <section class="hero-bg text-white pt-16 pb-32 relative">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <h2 class="text-4xl sm:text-6xl font-extrabold mb-4 leading-tight">
+                        Connect Smarter. <span class="block mt-2 text-cyan-400">Share Better.</span>
+                    </h2>
+                    <p class="text-xl sm:text-2xl text-gray-300 max-w-3xl mx-auto mb-10">
+                        Peyza is the refreshing social platform built for meaningful discussions and genuine community. Stop scrolling, start connecting.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                        <!-- Primary CTA - Cyan -->
+                        <a href="https://club.peyza.org" class="px-8 py-4 bg-cyan-500 text-gray-900 font-bold text-lg rounded-full shadow-xl hover:bg-cyan-400 cta-button">
+                            Start Connecting Now
+                        </a>
+                        <!-- Secondary CTA - Subtle Dark -->
+                        <a href="#features" class="px-8 py-4 bg-gray-700 text-cyan-400 font-bold text-lg rounded-full shadow-xl hover:bg-gray-600 transition duration-300 transform hover:scale-105">
+                            Explore Features
+                        </a>
+                    </div>
+
+                    <!-- Mock App Icon Block -->
+                    <div class="mt-16">
+                        <div class="inline-block p-6 bg-gray-700/50 rounded-3xl backdrop-blur-sm shadow-2xl border border-cyan-500/30">
+                            <svg class="w-20 h-20 sm:w-28 sm:h-28 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20v-2h2m-4.58-1.58A6 6 0 1111 3a6 6 0 0110.153 6.842M13 10V4.5a2.5 2.5 0 015 0V10"></path>
+                            </svg>
+                        </div>
+                        <p class="mt-4 text-sm text-gray-400">iOS & Android Compatible</p>
+                    </div>
+                </div>
+
+                <!-- Custom Wave Separator -->
+                <svg class="absolute bottom-0 left-0 w-full h-auto wave-separator" viewBox="0 0 1440 100" preserveAspectRatio="none">
+                    <path d="M0,64L48,64C96,64,192,64,288,68C384,72,480,80,576,72C672,64,768,40,864,36C960,32,1056,48,1152,56C1248,64,1344,64,1392,64L1440,64L1440,100L1392,100C1344,100,1248,100,1152,100C1056,100,960,100,864,100C768,100,672,100,576,100C480,100,384,100,288,100C192,100,96,100,48,100L0,100Z"></path>
+                </svg>
+            </section>
+
+            <!-- Features Section (Target for #features link) -->
+            <section id="features" class="py-20 px-4">
+                <div class="max-w-7xl mx-auto">
+                    <h3 class="text-3xl sm:text-4xl font-bold text-center text-gray-100 mb-4">What Makes Peyza Different?</h3>
+                    <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
+                        We're designed from the ground up to minimize distraction and maximize meaningful interaction.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                        <!-- Feature 1: Focused Discussions (Cyan Accent) -->
+                        <div class="feature-card p-6 rounded-xl shadow-lg border-l-4 border-cyan-500 hover:border-orange-500">
+                            <div class="text-cyan-500 mb-4">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z"></path></svg>
+                            </div>
+                            <h4 class="text-xl font-semibold text-gray-100 mb-3">Focused Discussions</h4>
+                            <p class="text-gray-400">Threads are clean, easy to follow, and built for depth, not just fleeting comments.</p>
+                        </div>
+
+                        <!-- Feature 2: Rich Expression (Orange Accent) -->
+                        <div class="feature-card p-6 rounded-xl shadow-lg border-l-4 border-orange-500 hover:border-cyan-500">
+                            <div class="text-orange-500 mb-4">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <h4 class="text-xl font-semibold text-gray-100 mb-3">Rich Expression Tools</h4>
+                            <p class="text-gray-400">Share media, format text, and engage with polls and reactions seamlessly.</p>
+                        </div>
+
+                        <!-- Feature 3: Curated Communities (Cyan Accent) -->
+                        <div class="feature-card p-6 rounded-xl shadow-lg border-l-4 border-cyan-500 hover:border-orange-500">
+                            <div class="text-cyan-500 mb-4">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20v-2h2m-4.58-1.58A6 6 0 1111 3a6 6 0 0110.153 6.842M13 10V4.5a2.5 2.5 0 015 0V10"></path></svg>
+                            </div>
+                            <h4 class="text-xl font-semibold text-gray-100 mb-3">Curated Communities</h4>
+                            <p class="text-gray-400">Find spaces dedicated to your exact interests, from tech to travel, moderated for quality.</p>
+                        </div>
+
+                        <!-- Feature 4: Simple, Fast Interface (Orange Accent) -->
+                        <div class="feature-card p-6 rounded-xl shadow-lg border-l-4 border-orange-500 hover:border-cyan-500">
+                            <div class="text-orange-500 mb-4">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <h4 class="text-xl font-semibold text-gray-100 mb-3">Simple, Fast Interface</h4>
+                            <p class="text-gray-400">No algorithm-driven noise. Just pure, rapid-loading connection in a beautiful environment.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section 2 -->
+            <section class="py-20 px-4 bg-gray-900 border-t border-b border-gray-800">
+                <div class="max-w-4xl mx-auto bg-gray-800 p-8 sm:p-12 rounded-2xl text-center shadow-2xl border border-gray-700">
+                    <h3 class="text-3xl font-bold text-cyan-400 mb-4">Ready to ditch the drama?</h3>
+                    <p class="text-lg text-gray-300 mb-8">
+                        Join thousands of others who are finding deeper connection and better conversations on Peyza.
+                    </p>
+                    <!-- Primary CTA - Cyan -->
+                    <a href="https://club.peyza.org" class="px-8 py-4 bg-cyan-500 text-gray-900 font-bold text-lg rounded-full shadow-xl hover:bg-cyan-400 cta-button">
+                        Create Your Free Account
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- 2. HELP CENTER / GUIDELINES PAGE (Hidden by Default) -->
+        <!-- ========================================================================= -->
+        <div id="help-center-content" class="page-content hidden page-container py-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-5xl font-extrabold text-cyan-400 mb-8 border-b pb-4 border-gray-700">Peyza Help Center & Community Hub</h2>
+                <p class="text-lg text-gray-400 mb-10">We're here to help you get the most out of your Peyza experience and ensure a respectful environment for everyone.</p>
+
+                <div class="space-y-12">
+                    <!-- Section: Getting Started -->
+                    <div class="bg-gray-900 p-6 rounded-xl shadow-lg border border-gray-700">
+                        <h3 class="text-3xl font-bold text-gray-200 mb-4">Frequently Asked Questions</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-semibold text-cyan-400">How do I start a new discussion?</h4>
+                                <p class="text-gray-400 mt-2">Look for the "Start Discussion" button in your main community feed. Give your post a clear title and choose the most relevant category to ensure it reaches the right people.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-cyan-400">Is Peyza free to use?</h4>
+                                <p class="text-gray-400 mt-2">Yes, Peyza is completely free to join and use! We focus on building a community first.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Community Guidelines -->
+                    <div class="bg-gray-900 p-6 rounded-xl shadow-lg border border-gray-700">
+                        <h3 class="text-3xl font-bold text-orange-400 mb-4">Community Guidelines Summary</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-400 pl-4">
+                            <li>Be respectful and constructive in your feedback and discussions.</li>
+                            <li>Do not share private or sensitive information about others.</li>
+                            <li>Keep content safe, friendly, and age-appropriate for all users.</li>
+                            <li>Use search before posting to avoid duplicating topics.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- 3. ABOUT US PAGE (Hidden by Default) -->
+        <!-- ========================================================================= -->
+        <div id="about-us-content" class="page-content hidden page-container py-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-5xl font-extrabold text-cyan-400 mb-8 border-b pb-4 border-gray-700">Our Mission: Better Connection</h2>
+                <div class="space-y-8 text-lg text-gray-300">
+                    <p>Peyza was founded on a simple idea: social media should be about quality connections, not just endless scrolling. We saw a need for a space where discussions could go deeper than 280 characters and where communities could truly feel like home, without the noise of algorithms trying to grab your attention.</p>
+                    <p>We believe in giving control back to the users and moderators. Our platform is structured around topics and clear threads, making it easy to jump into a conversation, share rich media, and learn from others without the pressure of constant performance.</p>
+                    <p class="font-semibold text-cyan-300">Join us in building the next generation of online community—one meaningful discussion at a time.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- 4. LEGAL PAGES (Privacy Policy and Terms of Service - Hidden by Default) -->
+        <!-- ========================================================================= -->
+        <div id="privacy-policy-content" class="page-content hidden page-container py-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-5xl font-extrabold text-cyan-400 mb-8 border-b pb-4 border-gray-700">Privacy Policy</h2>
+                <div class="space-y-6 text-gray-400">
+                    <p class="text-lg text-gray-300 font-semibold">Effective Date: January 1, 2025</p>
+                    <p>At Peyza, protecting your privacy is important to us. We only collect the information necessary to run the community, such as your username, email (for account management), and the content you post.</p>
+                    <p>We do not sell your personal data. We use industry-standard security measures to protect your information. Please remember that content you post publicly in the forums is visible to everyone. If you have any questions, please contact us via the Help Center.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="terms-of-service-content" class="page-content hidden page-container py-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-5xl font-extrabold text-cyan-400 mb-8 border-b pb-4 border-gray-700">Terms of Service</h2>
+                <div class="space-y-6 text-gray-400">
+                    <p class="text-lg text-gray-300 font-semibold">Last Updated: January 1, 2025</p>
+                    <p>Welcome to Peyza! By using our platform, you agree to these Terms. You must be 13 years of age or older to create an account, or have permission from a parent or guardian. You agree to use Peyza only for lawful purposes and in a way that does not infringe the rights of others.</p>
+                    <p>You are responsible for the content you post. We reserve the right to remove any content or accounts that violate our Community Guidelines or Terms of Service. Enjoy connecting with others!</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- END CONTENT WRAPPER -->
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-white py-12 px-4 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+            <!-- Col 1: Logo & Mission -->
+            <div class="col-span-2 md:col-span-1">
+                <h5 class="text-2xl font-extrabold text-cyan-400 mb-3">Peyza</h5>
+                <p class="text-sm text-gray-400">Building a space for quality, not quantity, in social connection.</p>
+            </div>
+
+            <!-- Col 2: Resources (Updated Links) -->
+            <div>
+                <h6 class="font-semibold mb-3 text-cyan-300">Resources</h6>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#help-center" class="hover:text-white transition duration-150">Help Center</a></li>
+                    <li><a href="#help-center" class="hover:text-white transition duration-150">Community Guidelines</a></li>
+                    <li><a href="#" class="hover:text-white transition duration-150">Developer API (External)</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Company (Updated Links) -->
+            <div>
+                <h6 class="font-semibold mb-3 text-cyan-300">Company</h6>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#about-us" class="hover:text-white transition duration-150">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition duration-150">Careers (External)</a></li>
+                    <li><a href="#" class="hover:text-white transition duration-150">Blog (External)</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Legal (Updated Links) -->
+            <div>
+                <h6 class="font-semibold mb-3 text-cyan-300">Legal</h6>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#privacy-policy" class="hover:text-white transition duration-150">Privacy Policy</a></li>
+                    <li><a href="#terms-of-service" class="hover:text-white transition duration-150">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-12 pt-6 border-t border-gray-700 text-center">
+            <p class="text-sm text-gray-400">&copy; 2025 Peyza. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR SINGLE PAGE APPLICATION (SPA) ROUTING -->
+    <script>
+        // List of all main content blocks that represent a "page"
+        const pageIds = ['home-content', 'help-center-content', 'about-us-content', 'privacy-policy-content', 'terms-of-service-content'];
+
+        function showPage(hash) {
+            // Determine the target content block ID based on the hash
+            let targetId;
+            const normalizedHash = hash.replace('#', '').toLowerCase();
+
+            if (normalizedHash === '' || normalizedHash === 'home') {
+                targetId = 'home-content';
+            } else if (normalizedHash === 'features') {
+                targetId = 'home-content';
+            } else if (normalizedHash.includes('help-center') || normalizedHash.includes('community-guidelines')) {
+                targetId = 'help-center-content';
+            } else if (normalizedHash.includes('about-us')) {
+                targetId = 'about-us-content';
+            } else if (normalizedHash.includes('privacy-policy')) {
+                targetId = 'privacy-policy-content';
+            } else if (normalizedHash.includes('terms-of-service')) {
+                targetId = 'terms-of-service-content';
+            } else {
+                targetId = 'home-content'; // Default to home
+            }
+
+            // 1. Hide all pages
+            pageIds.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.classList.add('hidden');
+                }
+            });
+
+            // 2. Show the target page
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                targetElement.classList.remove('hidden');
+
+                // 3. Handle scrolling
+                if (normalizedHash === 'features') {
+                    // If specifically going to #features, scroll to the section within the home page
+                    document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    // For all other pages/navigation, scroll to the very top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+        }
+
+        // Event listeners for routing
+        window.addEventListener('hashchange', () => {
+            showPage(window.location.hash);
+        });
+
+        // Initial load check to show the correct page on first visit
+        window.onload = () => {
+            showPage(window.location.hash || '#home');
+        };
+    </script>
+
+</body>
+</html>
